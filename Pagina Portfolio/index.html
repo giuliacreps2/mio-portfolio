@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il mio Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        p {
+            line-height: 1.5em;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .banner-container {
+            width: 100%;
+            height: 40vh;
+            min-height: 250px;
+            max-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Contenuto della pagina */
+        .content {
+            max-width: 900px;
+            margin: -60px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .page-content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .about-section {
+             display: flex;
+             gap: 40px; /* spazio tra le colonne */
+             max-width: 900px;
+             margin: 40px auto;
+             padding: 40px 20px;
+             background: white;
+             border-radius: 8px;
+             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .text-column {
+            flex: 1; /* prende metà spazio */
+        }
+
+        .image-column {
+            flex: 1; /* prende metà spazio */
+        }
+
+        .image-column img {
+    width: 100%;
+    border-radius: 8px;
+}
+        .interests-section {
+             display: flex;
+             gap: 40px; /* spazio tra le colonne */
+             max-width: 900px;
+             margin: 40px auto;
+             padding: 40px 20px;
+             background: white;
+             border-radius: 8px;
+             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colonne uguali */
+            gap: 20px; /* spazio tra le immagini */
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .contacts-section {
+             display: flex;
+             gap: 40px; /* spazio tra le colonne */
+             max-width: 900px;
+             margin: 40px auto;
+             padding: 40px 20px;
+        }
+
+        .contact-column img {
+            max-width: 60px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s;
+        }
+
+        .contact-column img:hover {
+            transform: scale(1.1); /* ingrandisce al passaggio mouse */
+        }
+
+        hr {
+             border: none;
+             height: 1px;
+             background-color: #e3e3e3;
+             margin: 20px auto; /* 20px sopra/sotto */
+             width: 100%;
+        }
+        .footer-container {
+            width: 100%;
+            height: 10vh;
+            min-height: 400px;
+            max-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Responsive per schermi piccoli */
+@media screen and (max-width: 768px) {
+    /* Footer contatti in colonna su mobile */
+    .contacts-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+    
+    .contact-column {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .contact-column img {
+        max-width: 70px; /* dimensione ridotta su mobile */
+    }
+    
+    /* Titolo "Rimaniamo in contatto" */
+    .contacts-section h2 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    /* Gallery in 2 colonne invece di 3 su mobile */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Sezione "Chi sono" in colonna su mobile */
+    .about-section {
+        flex-direction: column;
+    }
+    
+    /* Titolo più piccolo su mobile */
+    .page-title {
+        font-size: 2rem;
+    }
+}
+
+/* Per schermi molto piccoli (es: iPhone SE) */
+@media screen and (max-width: 480px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* 1 sola colonna */
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+}
+    ul {
+        padding-left: 40px; /* sposta i punti elenco verso destra */
+        margin-left: 20px; /* spazio aggiuntivo dal bordo sinistro */
+    }
+
+    li {
+        margin-bottom: 10px; /* spazio tra i punti elenco */
+    }
+
+    </style>
+</head>
+
+<body>
+    <!-- Banner Full Width -->
+    <div class="banner-container">
+        <img src="../Immagini Pagina Portfolio/Flower.JPG" alt="Banner" class="banner-image">
+    </div>
+
+    <!-- Contenuto della pagina -->
+    <div class="content">
+        <h1 class="page-title">Giulia Crepaldi</h1>
+
+    <section class="about-section">
+        <div class="text-column">
+            <h2>Chi sono</h2>
+            <br>
+            <p>Ciao! Sono <span><b>Giulia</b></span>, una professionista di 34 anni con una passione sfaccettata per <span><b>la bellezza</b></span>, <span><b>la tecnologia</b></span> e <span><b>sfide stimolanti</b></span>.</p>
+            <br>
+            <p>Potresti trovarmi a pedalare in cerca di nuove ispirazioni, a sorseggiare un buon bicchiere di <span><b>Prosecco</b></span> per celebrare i piccoli successi, oppure immersa nel mondo dei <span><b>fiori</b></span>, la mia piccola ossessione per la natura e l'estetica. Tutte queste passioni, in modi inaspettati, convergono nel mio lavoro: proprio come amo coltivare un giardino, amo <span><b>"coltivare" siti web e soluzioni digitali.</b></span></p>
+        </div>
+        <div class="image-column">
+            <img src="../Immagini Pagina Portfolio/Giulia Crepaldi - Sfondo Floreale Rosa.jpg" alt="Giulia Crepaldi">
+        </div>
+    </section>
+
+    <div class="page-content">
+            <h3>💡 La Mia Evoluzione Digitale</h3>
+            <br>
+            <p>Attualmente, il mio focus è completamente immerso nel futuro della tecnologia: sto frequentando un <span><b>Master in Full-Stack Development & AI</b></span>. Questo percorso mi permette di unire la mia esperienza con gli strumenti <span><i>low-code</i></span> alla conoscenza approfondita del <span><b>coding</b></span>, creando soluzioni digitali complete e all'avanguardia.</p>
+        </div>
+
+        
+        <div class="page-content">
+            <h3>🛠️ Le Mie Competenze</h3>
+            <br>
+            <p>Ho una solida esperienza nella realizzazione di progetti web. Le tecnologie e le piattaforme che utilizzo per dare vita alle idee online includono:</p>
+            <br>
+            <ul>
+                <li><span><b>HTML5 & CSS3</b></span></li>
+                <li><span><b>WordPress & Elementor:</b></span> Per siti web dinamici, personalizzati e ad alte prestazioni</li>
+                <li><span><b>Shopify:</b></span>Per creare e ottimizzare e-commerce funzionali e di successo.</li>
+                <li><span><b>Squarespace:</b></span> Perfetto per portfolio, blog ed eleganti siti vetrina.</li>
+                <li><span><b>Adobe Creative Suite (Photoshop, Illustrator)</b></span></li>
+                <li><span><b>Figma</b></span></li>
+                <li><span><b>Canva</b></span></li>
+        </div>
+
+    <section class="interests-section">
+        <h2>I miei interessi</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="../Immagini Pagina Portfolio/Biciletta.jpg" alt="Biciletta">
+            </div>
+            <div class="gallery-item">
+                <img src="../Immagini Pagina Portfolio/Fiori.jpg" alt="Fiori">
+            </div>
+            <div class="gallery-item">
+                <img src="../Immagini Pagina Portfolio/Prosecco.jpg" alt="Prosecco">
+            </div>
+        </div>
+    </section>
+
+    <hr> <!-- Prima linea divisoria -->
+
+<footer class="contacts-section">
+ <h2>Lavoriamo Insieme</h2>
+    <div class="contact-column">
+        <a href="mailto: giulia.crepaldi@godocreative.it" target="_blank">
+            <img src="../Immagini Pagina Portfolio/Mail Icona.png" alt="Email">
+        </a>
+    </div>
+    <div class="contact-column">
+        <a href="https://www.linkedin.com/in/giulia-crepaldi-bstudent?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">
+            <img src="../Immagini Pagina Portfolio/LinkedIn.png" alt="LinkedIn">
+        </a>
+    </div>
+    <div class="contact-column">
+        <a href="https://www.instagram.com/godo_creative?igsh=emUxYmtxbTZyZ3Ux&utm_source=qr" target="_blank">
+            <img src="../Immagini Pagina Portfolio/Instagram.png" alt="Instagram">
+        </a>
+    </div>
+     <div class="contact-column">
+        <a href="https://discordapp.com/users/1435205345545949226" target="_blank">
+            <img src="../Immagini Pagina Portfolio/Discord.png" alt="Discord">
+        </a>
+    </div>
+    <div class="contact-column">
+        <a href="https://www.behance.net/giuliacreps" target="_blank">
+            <img src="..//Immagini Pagina Portfolio/Behance.png" alt="Behance">
+        </a>
+    </div>
+</footer>
+
+    <hr> <!-- Seconda linea divisoria -->
+    </div>
+
+    <!-- Banner Full Width -->
+    <div class="footer-container">
+        <img src="../Immagini Pagina Portfolio/Erba footer.jpg" alt="Banner footer" class="banner-image">
+    </div>
+
+</body>
+</html>
